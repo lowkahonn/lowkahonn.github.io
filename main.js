@@ -312,115 +312,183 @@ function street(stops) {
 const panorama = street(cities);
 const walk = document.querySelector(".walk canvas");
 const labels = document.querySelectorAll(".walk span");
-const colors = {
-  k: ink,
-  h: "#35435b",
-  p: "#ffd1a0",
-  s: "#eb9e67",
-  b: "#2251bc",
-  c: "#4479ed",
-  l: "#81aefa",
-  w: "#fffaf0",
-  g: "#bb6237",
-  a: "#eea552",
-};
-const body = [
-  "     kkk kkkk",
-  "    kkkkkkkhhkk",
-  "   kkkkkkkkkhhkk",
-  "   kkkkkkkkkkkkkk",
-  "   kkkkkkkkkkkkk",
-  "   kkkkkkkkspppk",
-  "   kkkkkkksspppk",
-  "    kksksspppkpk",
-  "     kssssspppppk",
-  "      kssssppppk",
-  "     kckssssskk",
-  "    kllccksskbk",
-  "   kcccccbkkcck",
-  "  kkbbbbkcckccck",
-  " kakkkkckcckccck",
-  "kaagkkccckckccck",
-  "kgggkbccckkkccck",
-  "kaagkbccccccccck",
-  "kgggkbbcccccccbk",
-  " kkkkbbbbbbbbbbk",
-  "     kkkkkkkkkk",
-];
-function walker(
-  surface,
-  background,
-  camera,
-  x,
-  distance,
-  direction,
-  scale = 1,
-) {
-  ctx = surface.getContext("2d");
-  ctx.clearRect(0, 0, surface.width, 174);
-  ctx.drawImage(background, -camera, 0);
-  ctx.save();
-  ctx.translate(Math.round(x - camera), 157);
-  ctx.scale(direction * scale, scale);
-  oval(0, 0, 17, 2, "#718196");
-  // One foot stays planted while the other swings forward.
-  // Mirror the contact phase as well as the sprite on the return walk.
-  const forward = (distance / 48 + 0.06) % 1;
-  const phase = direction === 1 ? forward : (1.5 - forward) % 1;
-  const bob = Math.round(2 * Math.sin(phase * 4 * Math.PI));
-  const hip = -19 - bob;
-  function limb(x, y, u, v, width, color) {
-    for (let i = 0; i <= 16; i++) {
-      box(
-        x + ((u - x) * i) / 16 - width / 2,
-        y + ((v - y) * i) / 16 - width / 2,
-        width,
-        width,
-        color,
-      );
+// Draw the walker at a higher resolution than the scenery so small details
+// survive the change from the large illustration to the compact strip.
+const detail = 4;
+function walker(surface, background, camera, x, distance, direction, scale) {
+  const c = surface.getContext("2d");
+  c.setTransform(detail, 0, 0, detail, 0, 0);
+  c.clearRect(0, 0, surface.width / detail, 174);
+  c.imageSmoothingEnabled = false;
+  c.drawImage(background, -camera, 0);
+  c.save();
+  c.translate(x - camera, 157);
+  c.scale(direction * scale, scale);
+  c.lineJoin = "round";
+  c.lineCap = "round";
+  const edge = "#171c29",
+    skin = "#ffce9e",
+    shade = "#da8f65",
+    shirt = "#c7c6ca";
+  function path(data, fill, stroke = edge, width = 0.85) {
+    const shape = new Path2D(data);
+    if (fill) {
+      c.fillStyle = fill;
+      c.fill(shape);
     }
+    if (stroke) {
+      c.lineWidth = width;
+      c.strokeStyle = stroke;
+      c.stroke(shape);
+    }
+  }
+  const mark = (data, color = edge, width = 0.6) =>
+    path(data, null, color, width);
+  function ellipse(x, y, rx, ry, color) {
+    c.fillStyle = color;
+    c.beginPath();
+    c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    c.fill();
+  }
+  ellipse(0, 1, 16, 1.9, "#26355155");
+  // Mirror the contact phase too, keeping the planted shoe still in world space.
+  const forward = (distance / 48 + 0.04) % 1;
+  const phase = direction === 1 ? forward : (1.5 - forward) % 1;
+  const swing = Math.cos(phase * Math.PI * 2);
+  const hip = -25 + 1.1 * Math.cos(phase * Math.PI * 4);
+  function segment(a, b, r1, r2, fill) {
+    const dx = b[0] - a[0],
+      dy = b[1] - a[1],
+      length = Math.hypot(dx, dy);
+    c.save();
+    c.translate(...a);
+    c.rotate(-Math.atan2(dx, dy));
+    path(
+      `M${-r1} 0 Q0 ${-r1 * 1.8} ${r1} 0 L${r2} ${length} Q0 ${length + r2} ${-r2} ${length} Z`,
+      fill,
+    );
+    c.restore();
   }
   function leg(t, near) {
     const step = t < 0.5 ? 1 - 4 * t : -Math.cos(2 * Math.PI * (t - 0.5));
-    const foot = step * 12;
     const lift = t < 0.5 ? 0 : Math.sin((t - 0.5) * 2 * Math.PI) * 6;
-    const knee = foot * 0.5 + lift * 0.9 + 1;
-    for (const [width, c] of [
-      [9, ink],
-      [5, near ? "#425779" : "#293652"],
-    ]) {
-      limb(0, hip, knee, -12 - lift * 0.4, width, c);
-      limb(knee, -12 - lift * 0.4, foot, -5 - lift, width, c);
+    const ankle = [step * 12, -4 - lift],
+      knee = [ankle[0] * 0.5 + lift * 0.92 + 1, -14 - lift * 0.4];
+    const jeans = near ? "#3d5275" : "#273752";
+    segment([0, hip], knee, 4.6, 3.2, jeans);
+    segment(knee, ankle, 3.25, 2.5, jeans);
+    ellipse(...knee, 2.84, 2.35, jeans);
+    if (near) {
+      mark(
+        `M-2 ${hip + 2} L${knee[0] - 1.8} ${knee[1] - 1} l2 1.6 -1.5 .6 L${ankle[0] - 1.2} ${ankle[1] - 1}`,
+        "#60799e",
+        0.85,
+      );
+      mark(`M${knee[0] + 2} ${knee[1] + 1} l-2 1`, "#25354e");
     }
-    box(foot - 4, -6 - lift, 9, 6, ink);
-    box(foot - 4, -4 - lift, 13, 5, ink);
-    box(foot - 2, -5 - lift, 5, 3, colors.w);
-    box(foot - 2, -3 - lift, 9, 2, colors.w);
+    c.save();
+    c.translate(...ankle);
+    c.rotate(lift * 0.065);
+    path(
+      "M-3 -1 L2 -1 4 1 7 1.7 Q8.6 2.4 8 4 H-3.4 Z",
+      near ? "#fff9e9" : "#d3d9db",
+    );
+    path("M-3 0 H-1 L.5 2.4 H-3Z", "#8393a9", null);
+    mark("M-3 2.9 H8 M2 0 l-1 .9 M3.5 1 l-1 .8", "#52617a", 0.55);
+    c.restore();
   }
-  function arm(swing, near) {
-    const hand = 3 + swing * 10;
-    const y = hip - 3 - 4 * Math.abs(swing);
-    for (const [w, c] of [
-      [10, ink],
-      [6, near ? colors.c : colors.b],
-    ]) {
-      limb(0, hip - 14, hand * 0.4 - 1, hip - 8, w, c);
-      limb(hand * 0.4 - 1, hip - 8, hand, y, w, c);
+  function arm(near) {
+    const turn = near ? -swing : swing;
+    // Each joint inherits its parent transform, so the sleeve, elbow,
+    // wrist and hand stay connected throughout the swing.
+    const tone = near ? skin : shade;
+    c.save();
+    c.translate(near ? -4.5 : 5, hip - 15);
+    c.rotate(0.14 - turn * 0.52);
+    path("M-2.15 4 H2.15 L2.05 10 Q0 13 -2.05 10Z", tone);
+    c.save();
+    c.translate(0, 9.5);
+    c.rotate(-0.32 - 0.17 * turn);
+    path(
+      "M-2 0 Q-1.8 4 -1.55 7 L-1.8 9 Q-1.6 11.2 .4 11 L1.7 10.5 Q2.6 9 1.6 7 L2 0",
+      tone,
+    );
+    ellipse(0, 0, 1.88, 1.55, tone);
+    mark("M1.7 8.2 L.65 9.1 M-.4 10.7 V10", "#b67552", 0.45);
+    if (near) {
+      path("M-1.9 5.3 H1.9 V7 H-1.9Z", edge, edge, 0.4);
+      path("M-1.65 4.8 H.9 V7.4 H-1.65Z", "#354969", edge, 0.5);
+      mark("M-1 5.5 h.9", "#a6d5ef", 0.4);
     }
-    box(hand - 3, y, 7, 7, ink);
-    box(hand - 2, y + 1, 5, 4, colors.p);
+    c.restore();
+    path(
+      "M-3 6 L-3.2 0 Q-3.4 -4 0 -4 Q3 -4 3.2 0 L3.4 6 Z",
+      near ? shirt : "#918f9c",
+    );
+    path("M-2.6 5 L-2.5 -1 0 -3 -1.2 1 .2 4.9Z", "#a7a6b2", null);
+    mark("M-2.7 4.9 H3", "#81818c");
+    c.restore();
   }
-  const swing = Math.cos(phase * 2 * Math.PI);
-  arm(swing, false);
   leg((phase + 0.5) % 1, false);
+  arm(false);
   leg(phase, true);
-  body.forEach((row, j) =>
-    [...row].forEach((key, i) => {
-      if (colors[key]) box(i * 2 - 19, hip - 42 + j * 2, 2, 2, colors[key]);
-    }),
+  c.save();
+  c.translate(0, hip);
+  path(
+    "M-7 0 L-6 -11 Q-8 -17 -3 -19 L2 -20 Q7 -20 8 -15 L8 -8 9 0 Q4 1 -7 0Z",
+    shirt,
   );
-  arm(-swing, true);
-  ctx.restore();
+  path(
+    "M-6.5 -.6 L-5 -14 1 -17 -1 -8 3 -5 -2 -5 1 -2 -4 -3 -3 -.4Z",
+    "#9294a3",
+    null,
+  );
+  mark("M-6 -1.6 Q1 -.8 8 -1.5 M1 -4 l4 1", "#747988", 0.55);
+  path("M2 -13 H7 V-9 L4.5 -8 2 -9Z", "#b3b4be", "#4e505d", 0.6);
+  mark("M2 -12 H7 M6 -17 L7 -15", "#ecebea", 0.8);
+  path("M-2 -23 H4 V-18 Q.5 -15 -3 -19Z", shade);
+  mark("M-3 -18.5 Q1 -14 5 -18", "#6e6d7b", 1);
+  // Face, ears, asymmetric smile and swept spikes.
+  c.translate(1, -20);
+  c.scale(0.86, 0.9);
+  c.rotate(0.016 * swing);
+  path(
+    "M-11 -16 Q-10 -27 1 -26 Q12 -26 12 -15 Q12 -7 8 -4 L4 -.8 Q2.5 .4 .5 -.4 L-6 -5 Q-11 -8 -11 -16Z",
+    skin,
+  );
+  path("M-10 -16 L-6 -18 -6 -11 Q-5 -5 2 -.6 L-6 -5 -10 -10Z", shade, null);
+  path("M-8 -13 Q-13 -16 -12 -10 Q-11 -7 -8 -8", skin);
+  mark("M-10.7 -11.5 Q-9 -12 -9.4 -10", shade, 0.8);
+  path(
+    "M-9 -11 L-11 -14 -12 -19 -14 -21 -11 -21 -13 -24 -9 -23 -10 -27 -6 -25 -5 -29 -2 -27 0 -30 3 -27 4 -29 8 -26 8 -28 Q14 -24 12 -14 L10 -19 Q6 -21 -4 -19 L-7 -17 -8 -11Z",
+    "#161924",
+  );
+  path(
+    "M-10 -22 L-7 -22 -8 -25 -5 -23 -4 -26 0 -23 -1 -26 4 -23 3 -26 8 -23 Q-1 -25 -10 -20Z",
+    "#444756",
+    null,
+  );
+  mark(
+    "M-7 -21 l3 -1 M0 -27 l1.5 1.4 M7 -25 l2 2 M-10 -18 l1.2 2",
+    "#737582",
+    0.65,
+  );
+  for (const eye of [-2.9, 7]) {
+    c.save();
+    c.translate(eye, -12.4);
+    if (eye > 0) c.scale(0.87, 1);
+    mark("M-2.5 -2.3 Q-.7 -3.1 1.9 -2.55", "#393037", 0.7);
+    path("M-2.3 .1 Q0 -1.1 2.3 0 Q0 2.6 -2.3 .1Z", "#fff9f0", null);
+    ellipse(0.38, 0.26, 1.05, 1.18, edge);
+    ellipse(0.7, -0.14, 0.28, 0.28, "white");
+    mark("M-2.3 .1 Q-.2 -.88 2.15 -.1", edge, 0.56);
+    c.restore();
+  }
+  mark("M3.1 -10.3 l.65 1.3 -.95 .2", "#ba7555", 0.53);
+  mark("M.2 -5.85 Q3.3 -4.2 6 -6.4", "#733e35", 0.7);
+  c.restore();
+  arm(true);
+  c.restore();
 }
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const strip = walk.parentElement;
@@ -432,6 +500,8 @@ const stops = ["#work", "#hong-kong", "#about", "#projects"].map((id) =>
 const clamp = (n) => Math.max(0, Math.min(1, n));
 let frame,
   lastX,
+  lastScale,
+  stride = 0,
   facing = 1;
 function paintJourney() {
   frame = 0;
@@ -445,7 +515,7 @@ function paintJourney() {
   const phone = mobile.matches;
   const sceneWidth = phone ? 360 : 720;
   // Wait for the introduction to clear before crossing over the text column.
-  const range = Math.max(1, hero.height - height + 40);
+  const range = Math.max(100, hero.height - height + 40);
   const fraction = clamp(1 - (work - height) / range);
   const dock = reduced.matches
     ? Math.round(fraction)
@@ -493,42 +563,57 @@ function paintJourney() {
   if (reduced.matches) {
     x = stage * 240 + 120;
   } else if (phone) {
-    // Keep the walker centred. Pan slowly within a city and cross between
-    // landmarks as the next section reaches the reading position.
-    const transition = Math.min(120, innerHeight * 0.14);
-    const cross = (boundary) => {
-      const t = clamp(0.5 + (at - boundary) / (2 * transition));
-      return t * t * (3 - 2 * t);
-    };
-    x = Math.round(
-      100 +
-        20 * intro +
-        48 * (stage + progress) +
-        192 * (cross(hk) + cross(kl)),
-    );
+    // Piecewise linear travel keeps each city aligned with its section.
+    const start = [140, 240, 480][stage];
+    const finish = [240, 480, 654][stage];
+    x = Math.round(start - 20 * (1 - intro) + (finish - start) * progress);
   } else {
     const from = [87, 240, 480][stage],
       to = [240, 480, 676][stage];
     x = Math.round(mix(42 + 45 * intro, from + (to - from) * progress));
   }
   if (phone) camera = x - Math.floor(width / 2);
-  labels.forEach((label, i) => label.classList.toggle("active", stage === i));
-  if (lastX != null && x !== lastX) facing = x < lastX ? -1 : 1;
-  if (walk.width !== width) walk.width = width;
+  labels.forEach((label, i) => {
+    label.classList.toggle("active", stage === i);
+    if (phone) {
+      // Slide each name with its landmark, fading near the city limits.
+      const delta = 120 + i * 240 - x;
+      const shift = reduced.matches ? 0 : (delta * w) / width;
+      const opacity = reduced.matches
+        ? Number(stage === i)
+        : clamp((190 - Math.abs(delta)) / 70);
+      label.style.setProperty("--shift", shift + "px");
+      label.style.setProperty("--visibility", opacity);
+    }
+  });
+  const scale = 1 + dock * (phone ? 0.26 : 0.18);
+  if (lastX === x && lastScale === scale && walk.width === width * detail)
+    return;
+  if (lastX != null && x !== lastX) {
+    facing = x < lastX ? -1 : 1;
+    // Measure the stride in character space as the artwork docks.
+    stride = (stride + (x - lastX) / scale + 720) % 48;
+  }
+  lastScale = scale;
+  if (walk.width !== width * detail) {
+    walk.width = width * detail;
+    walk.height = 174 * detail;
+  }
   walker(
     walk,
     panorama,
     camera,
     x,
-    reduced.matches ? 0 : x - 42,
+    reduced.matches ? 0 : stride,
     reduced.matches ? 1 : facing,
-    phone ? 1 + dock * 0.4 : 1,
+    scale,
   );
   lastX = x;
 }
 function queuePaint() {
   if (!frame) frame = requestAnimationFrame(paintJourney);
 }
+
 addEventListener("scroll", queuePaint, { passive: true });
 addEventListener("resize", queuePaint);
 reduced.addEventListener("change", queuePaint);
