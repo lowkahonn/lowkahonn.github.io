@@ -1,77 +1,184 @@
-<!DOCTYPE HTML>
-<!--
-	Massively by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Low Kah Onn</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="shortcut icon" href="images/logo/logo.png" type="image/png" sizes="32x32">
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="main.css"/>
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body id='top' class="is-preload">
-		<button id="back-to-top-sticky"></button>
-		<a href="javascript:void(0)" id="topicon" class="icon brands fa-arrow-up"></a>
-		<!-- Wrapper -->
-			<div id="wrapper">
-
-				<!-- Header -->
-					<header id="header">
-						<a href="javascript:void(0)" class="logo">Resume</a>
-					</header>
-
-				<!-- Nav -->
-					<nav id="nav">
-						<ul class="links">
-							<li><a href="index.html">About Me</a></li>
-							<li><a href="projects.html">Projects</a></li>
-							<li class="active"><a href="javacsript:void(0)">Resume</a></li>
-						</ul>
-						<ul class="icons">
-							<li><a href="https://github.com/lowkahonn" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-							<li><a href="https://www.linkedin.com/in/kah-onn-low-b5836a15b/" class="icon brands fa-linkedin-in"><span class="label">Linkedin</span></a></li>
-							<li><a href="mailto:lowkahonn0106@gmail.com" class="icon brands fa-envelope"><span class="label">Email</span></a></li>
-						</ul>
-					</nav>
-
-				<!-- Main -->
-					<div id="main">
-						<section class="post">
-							<h2>Resume</h2></br>
-							<embed src="./Resume.pdf" width=100% height="720" type="application/pdf">
-						</section>
-						
-						<section class="posts" style="text-align: center">
-							<div class="pagination middle">
-								<a href="projects.html" class="previous">Projects</a>
-								<a href="javascript:void(0)" class="page active" style="padding: 0 15px">resume</a>
-								<a href="index.html" class="next">About Me</a>
-							</div>
-						</section>
-					</div>
-
-				<!-- Copyright -->
-					<div id="copyright">
-						<ul><li>&copy; All Rights Reserved 2019.</li></ul>
-					</div>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-			<script src="./main.js"></script>
-
-	</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Low Kah Onn — Staff Software Engineer</title>
+    <link rel="stylesheet" href="main.css" />
+    <style>
+      @page {
+        size: A4;
+        margin: 15mm 17mm;
+      }
+      body {
+        max-width: 176mm;
+        font-size: 10.75pt;
+        line-height: 1.38;
+        padding: 30px 0;
+      }
+      h1 {
+        font-size: 38pt;
+        margin: 0;
+      }
+      h2 {
+        font:
+          700 10pt DM,
+          sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--blue);
+        border-bottom: 1px solid #ced5df;
+        padding-bottom: 5px;
+        margin: 20px 0 10px;
+      }
+      h3 {
+        font-size: 12pt;
+        letter-spacing: -0.3px;
+        margin-top: 12px;
+      }
+      h3 span {
+        float: right;
+        font: 500 10pt DM;
+      }
+      p {
+        margin: 4px 0;
+      }
+      li strong {
+        font-weight: 700;
+      }
+      h3 + p {
+        margin-bottom: 12px;
+      }
+      ul {
+        padding-left: 17px;
+        margin: 6px 0 14px;
+      }
+      li {
+        margin: 4px 0;
+      }
+      a {
+        color: var(--blue);
+      }
+      address {
+        font-style: normal;
+        font-size: 10pt;
+        margin: 8px 0;
+      }
+      address a {
+        white-space: nowrap;
+      }
+      @media print {
+        body {
+          padding: 0;
+          width: auto;
+        }
+        :root {
+          background: white;
+        }
+        nav {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="./">← Portfolio</a><a href="Resume.pdf">Download PDF ↓</a>
+    </nav>
+    <h1>Low Kah Onn</h1>
+    <strong style="font-size: 14pt"
+      >Staff Software Engineer · London, UK</strong
+    >
+    <address>
+      <a href="https://lowkahonn.com">lowkahonn.com</a> &nbsp; / &nbsp;
+      <a href="https://github.com/lowkahonn">GitHub</a> &nbsp; / &nbsp;
+      <a href="https://www.linkedin.com/in/lowkahonn/">LinkedIn</a>
+    </address>
+    <p>
+      I led 10+ engineers at Goodnotes and cut annual CI costs by US$1.5M at
+      Ondera. I also used AI agents to trace a web performance bottleneck and
+      cut import time for 100 photos from minutes to 3 seconds.
+    </p>
+    <h2>Experience</h2>
+    <h3><span>2020 – Present</span>Goodnotes / Good Systems</h3>
+    <p>
+      Promoted to Senior Software Engineer and Tech Lead in 2022, then Staff
+      Software Engineer in early 2026.
+    </p>
+    <strong><a href="https://ondera.co">Ondera</a> · Good Systems</strong>
+    <ul>
+      <li>
+        Cut annual CI costs by <strong>US$1.5M</strong>. Added lint rules to
+        keep product logic out of UI tests, refactored Swift for testing on
+        Linux runners and moved the UI suite to nightly runs.
+      </li>
+      <li>
+        Cut average merge time from <strong>~45 to 10 minutes</strong>. Fixed
+        flaky tests and merge queue bottlenecks and introduced semantic test
+        selection.
+      </li>
+      <li>
+        Introduced risk-based reviews and built AI-native workflows that
+        engineers, designers, product managers and QA use together.
+      </li>
+      <li>
+        Maintain the design review canvas across web, Android and Swift targets.
+        Build sync logic, deploy AI gateways and monitor CI/CD pipelines.
+      </li>
+    </ul>
+    <strong>Goodnotes · Web, Android and Windows</strong>
+    <ul>
+      <li>
+        Worked with the SwiftWasm maintainer on the toolchain and
+        <a href="https://github.com/apple/swift-protobuf/pull/1192"
+          >added SwiftWasm support to Apple’s SwiftProtobuf</a
+        >. Goodnotes won Google Play’s Best for Large Screens award.
+      </li>
+      <li>
+        Enabled browser multithreading for Swift and optimised PDF rendering by
+        managing PDFium’s WebAssembly memory manually in a web worker.
+      </li>
+      <li>
+        Led 10+ engineers, ran interviews, mentored teammates and coordinated
+        delivery across engineering, QA, design and product.
+      </li>
+      <li>
+        Integrated partner APIs and helped ship preloads on Samsung tablets and
+        Galaxy Books, Lenovo tablets, HP devices and Chromebooks.
+      </li>
+    </ul>
+    <h3><span>2019 – 2020</span>HKTaxi · Software Engineer</h3>
+    <ul>
+      <li>
+        Rebuilt mobile apps in Flutter and integrated
+        <a href="https://github.com/lowkahonn/flutter-google-pay">Google Pay</a
+        >.
+      </li>
+      <li>
+        Open-sourced a
+        <a href="https://github.com/lowkahonn/flutter_hkgrid80_wgs84_converter"
+          >Flutter coordinate converter</a
+        >
+        for Hong Kong’s grid system and WGS84, replacing a network call with an
+        on-device calculation.
+      </li>
+      <li>
+        Integrated GPS tracking hardware and built a web dashboard for live taxi
+        locations and trip history.
+      </li>
+    </ul>
+    <h2>Education</h2>
+    <h3><span>2015 – 2019</span>The Hong Kong Polytechnic University</h3>
+    <strong
+      >BEng in Mechanical Engineering · First Class Honours · GPA
+      4.00/4.00</strong
+    >
+    <p>
+      <a href="https://github.com/lowkahonn/Autonomous-Swarm-UAV"
+        >Autonomous swarm UAV system</a
+      >
+      · Designed and built hardware and software for drones to coordinate
+      positions, plan paths and avoid collisions in formation.
+    </p>
+  </body>
 </html>

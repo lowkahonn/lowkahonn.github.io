@@ -1,136 +1,268 @@
-<!DOCTYPE HTML>
-<!--
-	Massively by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Low Kah Onn</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="shortcut icon" href="images/logo/logo.png" type="image/png" sizes="32x32">
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="main.css"/>
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<script>
-			
-		</script>
-	</head>
-	<body id='top' class="is-preload">
-		<button id="back-to-top-sticky"></button>
-		<a href="javascript:void(0)" id="topicon" class="icon brands fa-arrow-up"></a>
-		<!-- Wrapper -->
-			<div id="wrapper" class="fade-in">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Low Kah Onn — Staff Software Engineer in London</title>
+    <meta
+      name="description"
+      content="I’m Kah Onn, a staff software engineer at Goodnotes. I helped bring Goodnotes to web, Android and Windows. Now I’m building Ondera in London."
+    />
+    <link rel="stylesheet" href="main.css" />
+    <link rel="icon" href="images/avatar.png" />
+    <script src="main.js" defer></script>
+    <script src="projects.js" defer></script>
+  </head>
+  <body id="top">
+    <header>
+      <a class="brand" href="#top"
+        ><img src="images/avatar.png" alt="" />Low Kah Onn</a
+      >
+      <nav>
+        <a href="#work">Work</a><a href="#about">About</a
+        ><a href="#projects">Projects</a
+        ><a class="resume" href="Resume.pdf">Résumé <span>↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <div class="history">
+        <figure class="walk">
+          <canvas width="240" height="174" aria-hidden="true"></canvas>
+          <figcaption>
+            <span>London</span><span>Hong Kong</span><span>Kuala Lumpur</span>
+          </figcaption>
+        </figure>
+        <div class="journey">
+          <section class="hero">
+            <div>
+              <div class="location">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="2.6" />
+                </svg>
+                London, UK <i></i> <time></time>
+              </div>
+              <h1>Hi, I’m <em>Kah Onn.</em></h1>
+              <p class="role">
+                Staff Software Engineer at
+                <a href="https://www.goodnotes.com/">Goodnotes</a>
+              </p>
+              <p>
+                I led <strong>10+ engineers</strong> and helped bring Goodnotes
+                to web, Android and Windows. Now I’m building
+                <a href="https://ondera.co">Ondera</a> and cutting the time it
+                takes our team to ship.
+              </p>
+              <div class="actions">
+                <a class="button" href="https://www.linkedin.com/in/lowkahonn/"
+                  ><span class="icon" aria-hidden="true">&#xf08c;</span>Connect
+                  on LinkedIn</a
+                ><a
+                  class="icon"
+                  aria-label="GitHub"
+                  href="https://github.com/lowkahonn"
+                  >&#xf09b;</a
+                >
+              </div>
+            </div>
+          </section>
+          <div class="postcard" aria-hidden="true"></div>
+        </div>
+        <section id="work">
+          <h2>Experience</h2>
+          <article>
+            <div class="company">
+              <img src="images/ondera.png" alt="" />
+              <h3>
+                <a href="https://ondera.co">Ondera <span>↗</span></a>
+              </h3>
+              <strong>Good Systems · Innovation lab</strong><small>Now</small>
+            </div>
+            <div class="story">
+              <p>
+                I’m building Ondera at Good Systems, Goodnotes’ parent company.
+                I maintain the canvas architects and engineers use to mark up
+                drawings, keeping interactions consistent across web, Android
+                and Swift. I also work on sync, AI gateways and deployment
+                monitoring.
+              </p>
+              <p>
+                As AI-native workflows helped our team open pull requests
+                faster, CI became the bottleneck. I added lint rules to keep
+                product logic out of UI tests and refactored Swift code to run
+                tests on Linux. That let us move the UI suite to nightly runs,
+                <strong>saving US$1.5M a year</strong>.
+              </p>
+              <p>
+                I fixed flaky tests and merge queue bottlenecks and introduced
+                semantic test selection. Average merge time fell
+                <strong>from about 45 minutes to 10</strong>.
+              </p>
+              <p>
+                I introduced risk-based reviews so engineers, designers and
+                product managers can merge small changes faster. I’m turning the
+                steps they coordinate with QA into workflows their AI agents can
+                run.
+              </p>
+            </div>
+          </article>
+          <article id="hong-kong">
+            <div class="company">
+              <img src="images/goodnotes.png" alt="" />
+              <h3>
+                <a href="https://www.goodnotes.com/"
+                  >Goodnotes <span>↗</span></a
+                >
+              </h3>
+              <strong>Staff Software Engineer</strong
+              ><small>2020 – Present</small>
+            </div>
+            <div class="story">
+              <p>
+                I joined in 2020 to help build Goodnotes for web, Android and
+                Windows. We hired the SwiftWasm maintainer and worked together
+                on the toolchain. I contributed
+                <a href="https://github.com/apple/swift-protobuf/pull/1192"
+                  >the patch that let Apple’s SwiftProtobuf compile with
+                  SwiftWasm</a
+                >.
+              </p>
+              <p>
+                To keep handwriting responsive, I enabled multithreading for
+                Swift in the browser. I also optimised PDF rendering by managing
+                memory manually in a web worker running PDFium compiled to
+                WebAssembly.
+              </p>
 
-				<!-- Intro -->
-					<div id="intro">
-						<h1><img id="my_photo" src="images/image/profile_picture.jpg"/></h1>
-						<h2>LOW KAH ONN</h2>
-						<p>Software Engineer</p>
-						<ul class="icons">
-							<li><a href="https://github.com/lowkahonn" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-							<li><a href="https://www.linkedin.com/in/kah-onn-low-b5836a15b/" class="icon brands fa-linkedin-in"><span class="label">Linkedin</span></a></li>
-							<li><a href="mailto:lowkahonn0106@gmail.com" class="icon brands fa-envelope"><span class="label">Email</span></a></li>
-						</ul>
-					</div>
+              <p>
+                I became a Senior Software Engineer and tech lead in 2022, then
+                Staff Software Engineer in early 2026. I led
+                <strong>a team of 10+ engineers</strong>, ran interviews,
+                mentored engineers and guided technical decisions. I also set up
+                how engineering, QA, design and product worked together to
+                deliver features.
+              </p>
 
-				<!-- Header -->
-					<header id="header">
-						<a href="javascript:scrollTo('top')" class="logo">About me</a>
-					</header>
-
-				<!-- Nav -->
-					<nav id="nav">
-						<ul class="links">
-							<li class="active"><a href="javascript:void(0)">About Me</a></li>
-							<li><a href="projects.html">Projects</a></li>
-							<li><a href="resume.html">Resume</a></li>
-						</ul>
-						<ul class="icons">
-							<li><a href="https://github.com/lowkahonn" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-							<li><a href="https://www.linkedin.com/in/kah-onn-low-b5836a15b/" class="icon brands fa-linkedin-in"><span class="label">Linkedin</span></a></li>
-							<li><a href="mailto:lowkahonn0106@gmail.com" class="icon brands fa-envelope"><span class="label">Email</span></a></li>
-						</ul>
-					</nav>
-
-				<!-- Main -->
-					<div id="main">
-
-						<!-- Posts -->
-							<section class="posts">
-								<article>
-									<header>
-										<!-- <span class="date"></span> -->
-										<h1 class="icons icon brands fa-user"></h1>
-										<h2>Background</h2>
-									</header>
-									<p class="my_text">
-										I was born and raised in Kuala Lumpur, Malaysia. I had several years of leadership experience during my high school period 
-										where I took the President role of Diabolo Society. In 2015, I started my Mechanical Engineering bachelor degree study at 
-										Hong Kong Polytechnic University and upon graduation in 2019, my coding career began.
-									</p>
-								</article>
-								<article>
-									<header>
-											<h1 class="icons icon brands fa-code"></h1>
-											<h2>Coding</h2>
-									</header>
-									<p>
-										My coding life began officially during my final year studying in Hong Kong. Sparing my free time during semester break, I 
-										taught myself some programming basics and I found my passion in it since then. I can never enjoy enough of the satisfaction 
-										of seeing my code being portraited in real life applications successfully.
-									</p>
-								</article>
-								<article>
-									<header>
-											<h1 class="icons icon brands fa-basketball-ball"></h1>
-											<h2>Sports</h2>
-									</header>
-									<p>
-										Playing sports has been my all-time favorite entertainment. I like playing all kinds of sports, including table tennis, 
-										swimming and volleyball, but basketball and badminton stand out amongst them (perhaps it's because I have higher skills 
-										&#x1F923). I also enjoy and encourage the team spirit in the group I am playing with. 
-									</p>
-								</article>
-								<article>
-									<header>
-											<h1 class="icons icon brands fa-flag"></h1>
-											<h2>Goals</h2>
-									</header>
-									<p>
-										In the near future, I wish to further my studies by pursuing a Master Degree in Computer Science in the Western Continents. 
-										As a tech enthusiast, I am enlivened by the possibilities of AI and I wish to engage in the AI industry. Introducing AI and 
-										machine learning on robotics, in particular, would be very thrilling!
-									</p>
-								</article>
-							</section>
-							<footer>
-								<div class="pagination" style="display: inline-block;">
-									<a href="resume.html" class="previous">Resume</a>
-									<a href="javascript:void(0)" class="page active" style="padding: 0 15px">About Me</a>
-									<a href="projects.html" class="next">Projects</a>
-								</div>
-							</footer>
-					</div>
-
-				<!-- Copyright -->
-					<div id="copyright">
-						<ul><li>&copy; All Rights Reserved 2019.</li></ul>
-					</div>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-			<script src="./main.js"></script>
-
-	</body>
+              <p>
+                I worked with Samsung, Lenovo, Google and Microsoft on
+                first-party API integrations and device preloads. Goodnotes
+                shipped preinstalled on Samsung tablets and Galaxy Books, Lenovo
+                tablets, HP devices and Chromebooks.
+              </p>
+              <p>
+                Goodnotes won
+                <strong>Google Play’s Best for Large Screens</strong> award.
+              </p>
+            </div>
+          </article>
+          <article>
+            <div class="company">
+              <img src="images/hktaxi.png" alt="" />
+              <h3>HKTaxi</h3>
+              <strong>Software Engineer</strong><small>2019 – 2020</small>
+            </div>
+            <div class="story">
+              <p>
+                I helped rebuild the mobile apps in Flutter, integrated
+                <a href="https://github.com/lowkahonn/flutter-google-pay"
+                  >Google Pay</a
+                >
+                and open-sourced a
+                <a
+                  href="https://github.com/lowkahonn/flutter_hkgrid80_wgs84_converter"
+                  >coordinate converter</a
+                >
+                so we could translate Hong Kong map coordinates on the device.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section id="about">
+          <h2>Off the clock</h2>
+          <div class="bio">
+            <img src="images/image/profile_picture.jpg" alt="Kah Onn" />
+            <div>
+              <p>
+                I grew up in Kuala Lumpur and moved to Hong Kong to study
+                mechanical engineering at Hong Kong Polytechnic University.
+                Eleven years later, I left for London as a software engineer.
+              </p>
+              <p>
+                I taught myself to code in my final year at university. My first
+                big test was getting a swarm of drones to fly together. By
+                graduation, I knew I wanted to keep writing software.
+              </p>
+              <p>
+                I trained in badminton from age six to twelve. I still love a
+                good game, though these days you’re just as likely to find me on
+                a basketball court or out for a run.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section id="projects">
+        <h2>What I build for fun</h2>
+        <div class="lab">
+          <div class="build">
+            <div class="scene" id="ngau">
+              <canvas width="240" height="120" aria-hidden="true"></canvas
+              ><button type="button" hidden>Deal again</button
+              ><output class="sr-only"></output>
+            </div>
+            <h3>
+              <a href="https://ngau.lowkahonn.com/"
+                >Ngau <span aria-hidden="true">↗</span></a
+              >
+            </h3>
+            <p>
+              Who won that hand? I built a scorer for the Malaysian card game. A
+              Rust engine scores each hand locally in the browser via
+              WebAssembly.
+            </p>
+          </div>
+          <div class="build">
+            <div class="scene" id="train">
+              <canvas width="240" height="120" aria-hidden="true"></canvas
+              ><button type="button" hidden>Night ride</button
+              ><output class="sr-only"></output>
+            </div>
+            <h3>Time to Go <small>Work in progress</small></h3>
+            <p>
+              I’m building a companion for Malaysian commuters that tracks bus
+              and train arrivals and reminds you before your stop.
+            </p>
+          </div>
+          <div class="build">
+            <div class="scene" id="swarm">
+              <canvas width="240" height="120" aria-hidden="true"></canvas
+              ><button type="button" hidden>Change formation</button
+              ><output class="sr-only"></output>
+            </div>
+            <h3>
+              <a href="https://github.com/lowkahonn/Autonomous-Swarm-UAV"
+                >Autonomous drone swarm <span aria-hidden="true">↗</span></a
+              >
+            </h3>
+            <p>
+              The university project that got me into software. I built hardware
+              and software for drones that shared positions, planned paths and
+              avoided collisions in formation.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="https://www.linkedin.com/in/lowkahonn/">LinkedIn ↗</a
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
 </html>
