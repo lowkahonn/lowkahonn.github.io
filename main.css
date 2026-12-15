@@ -467,12 +467,27 @@ footer {
   }
 }
 
+body:has(.history) {
+  --safe-top: env(safe-area-inset-top, 0px);
+  padding-top: var(--safe-top);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+/* Keep the status bar opaque even when the sticky artwork scrolls away. */
+body:has(.history)::before {
+  content: "";
+  position: fixed;
+  inset: -100px 0 auto;
+  height: calc(100px + var(--safe-top));
+  pointer-events: none;
+  background: #fbfaf6;
+  z-index: 3;
+}
 .history {
   --strip: clamp(65px, 12svh, 112px);
 }
 .walk {
   position: sticky;
-  top: 0;
+  top: var(--safe-top);
   z-index: 2;
   height: 0;
   margin: 0;
@@ -518,7 +533,7 @@ footer {
 #work,
 #about,
 #hong-kong {
-  scroll-margin-top: var(--strip);
+  scroll-margin-top: calc(var(--strip) + var(--safe-top));
 }
 @media (max-width: 740px) {
   .journey {
@@ -538,13 +553,13 @@ footer {
     padding-top: 2px;
   }
   .history {
-    --strip: clamp(60px, 10svh, 86px);
+    --strip: clamp(86px, 14svh, 122px);
   }
   .walk span {
-    font-size: 10px;
+    font-size: 12px;
   }
   .walk figcaption {
-    width: min(100%, 265px);
+    width: min(100%, 330px);
   }
 }
 @media (max-height: 580px) {

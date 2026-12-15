@@ -347,13 +347,21 @@ const body = [
   " kkkkbbbbbbbbbbk",
   "     kkkkkkkkkk",
 ];
-function walker(surface, background, camera, x, distance, direction) {
+function walker(
+  surface,
+  background,
+  camera,
+  x,
+  distance,
+  direction,
+  scale = 1,
+) {
   ctx = surface.getContext("2d");
   ctx.clearRect(0, 0, surface.width, 174);
   ctx.drawImage(background, -camera, 0);
   ctx.save();
   ctx.translate(Math.round(x - camera), 157);
-  ctx.scale(direction, 1);
+  ctx.scale(direction * scale, scale);
   oval(0, 0, 17, 2, "#718196");
   // One foot stays planted while the other swings forward.
   // Mirror the contact phase as well as the sprite on the return walk.
@@ -416,6 +424,7 @@ function walker(surface, background, camera, x, distance, direction) {
 }
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const strip = walk.parentElement;
+const mobile = matchMedia("(max-width:740px)");
 
 const stops = ["#work", "#hong-kong", "#about", "#projects"].map((id) =>
   document.querySelector(id),
@@ -429,7 +438,12 @@ function paintJourney() {
   const hero = slot.getBoundingClientRect(),
     anchor = strip.parentElement.getBoundingClientRect();
   const height = parseFloat(getComputedStyle(strip, "::before").height);
-  const [work, hk, kl, end] = stops.map((el) => el.getBoundingClientRect().top);
+  const safe = parseFloat(getComputedStyle(strip).top);
+  const [work, hk, kl, end] = stops.map(
+    (el) => el.getBoundingClientRect().top - safe,
+  );
+  const phone = mobile.matches;
+  const sceneWidth = phone ? 360 : 720;
   // Wait for the introduction to clear before crossing over the text column.
   const range = Math.max(1, hero.height - height + 40);
   const fraction = clamp(1 - (work - height) / range);
@@ -438,15 +452,15 @@ function paintJourney() {
     : fraction * fraction * (3 - 2 * fraction);
   const release = Math.min(0, end - height) - Math.min(0, end);
   const mix = (a, b) => a + (b - a) * dock;
-  const stripHeight = Math.min(height - 21, (anchor.width * 174) / 720);
+  const stripHeight = Math.min(height - 21, (anchor.width * 174) / sceneWidth);
   const h = Math.max(
     stripHeight,
     Math.min(mix(hero.height, stripHeight), work - 10),
   );
-  const w = mix(hero.width, (stripHeight * 720) / 174);
-  const width = Math.min(720, Math.round((w * 174) / h));
+  const w = mix(hero.width, (stripHeight * sceneWidth) / 174);
+  const width = Math.min(sceneWidth, Math.round((w * 174) / h));
   const startLeft = hero.left - anchor.left;
-  const centered = (anchor.width - (stripHeight * 720) / 174) / 2;
+  const centered = (anchor.width - (stripHeight * sceneWidth) / 174) / 2;
   const desktop = startLeft > anchor.width / 3;
   const slide = desktop
     ? Math.min(dock ** 3, clamp(1 - (work - height) / 90))
@@ -455,7 +469,7 @@ function paintJourney() {
     anchor.width - w + Math.max(0, hero.right - anchor.right),
     startLeft + (centered - startLeft) * slide,
   );
-  const top = Math.max(0, hero.top - Math.max(0, anchor.top));
+  const top = Math.max(0, hero.top - Math.max(safe, anchor.top));
   // Reveal the labels only once the skyline fits above their baseline.
   strip.style.setProperty("--dock", clamp((height - h - 16) / 5));
   strip.style.transform = "translateY(" + release + "px)";
@@ -473,29 +487,43 @@ function paintJourney() {
       : stage === 1
         ? between(hk, kl)
         : between(kl, end);
-  const from = [87, 240, 480][stage],
-    to = [240, 480, 676][stage];
-  const x = reduced.matches
-    ? stage * 240 + 110
-    : Math.round(
-        mix(
-          42 + 45 * clamp(scrollY / (hero.bottom + scrollY)),
-          from + (to - from) * progress,
-        ),
-      );
+  const intro = clamp(scrollY / (hero.bottom + scrollY));
+  let x,
+    camera = 0;
+  if (reduced.matches) {
+    x = stage * 240 + 120;
+  } else if (phone) {
+    // Keep the walker centred. Pan slowly within a city and cross between
+    // landmarks as the next section reaches the reading position.
+    const transition = Math.min(120, innerHeight * 0.14);
+    const cross = (boundary) => {
+      const t = clamp(0.5 + (at - boundary) / (2 * transition));
+      return t * t * (3 - 2 * t);
+    };
+    x = Math.round(
+      100 +
+        20 * intro +
+        48 * (stage + progress) +
+        192 * (cross(hk) + cross(kl)),
+    );
+  } else {
+    const from = [87, 240, 480][stage],
+      to = [240, 480, 676][stage];
+    x = Math.round(mix(42 + 45 * intro, from + (to - from) * progress));
+  }
+  if (phone) camera = x - Math.floor(width / 2);
   labels.forEach((label, i) => label.classList.toggle("active", stage === i));
-  if (x === lastX && walk.width === width) return;
   if (lastX != null && x !== lastX) facing = x < lastX ? -1 : 1;
   if (walk.width !== width) walk.width = width;
   walker(
     walk,
     panorama,
-    0,
+    camera,
     x,
     reduced.matches ? 0 : x - 42,
     reduced.matches ? 1 : facing,
+    phone ? 1 + dock * 0.4 : 1,
   );
-
   lastX = x;
 }
 function queuePaint() {
