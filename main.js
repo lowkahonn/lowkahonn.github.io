@@ -329,7 +329,7 @@ function walker(surface, background, camera, x, distance, direction, scale) {
   const edge = "#171c29",
     skin = "#ffce9e",
     shade = "#da8f65",
-    shirt = "#c7c6ca";
+    shirt = "#fff4da";
   function path(data, fill, stroke = edge, width = 0.85) {
     const shape = new Path2D(data);
     if (fill) {
@@ -374,7 +374,7 @@ function walker(surface, background, camera, x, distance, direction, scale) {
     const lift = t < 0.5 ? 0 : Math.sin((t - 0.5) * 2 * Math.PI) * 6;
     const ankle = [step * 12, -4 - lift],
       knee = [ankle[0] * 0.5 + lift * 0.92 + 1, -14 - lift * 0.4];
-    const jeans = near ? "#3d5275" : "#273752";
+    const jeans = near ? "#657159" : "#454c3e";
     segment([0, hip], knee, 4.6, 3.2, jeans);
     segment(knee, ankle, 3.25, 2.5, jeans);
     ellipse(...knee, 2.84, 2.35, jeans);
@@ -423,10 +423,9 @@ function walker(surface, background, camera, x, distance, direction, scale) {
     c.restore();
     path(
       "M-3 6 L-3.2 0 Q-3.4 -4 0 -4 Q3 -4 3.2 0 L3.4 6 Z",
-      near ? shirt : "#918f9c",
+      shirt,
     );
     path("M-2.6 5 L-2.5 -1 0 -3 -1.2 1 .2 4.9Z", "#a7a6b2", null);
-    mark("M-2.7 4.9 H3", "#81818c");
     c.restore();
   }
   leg((phase + 0.5) % 1, false);
@@ -438,19 +437,12 @@ function walker(surface, background, camera, x, distance, direction, scale) {
     "M-7 0 L-6 -11 Q-8 -17 -3 -19 L2 -20 Q7 -20 8 -15 L8 -8 9 0 Q4 1 -7 0Z",
     shirt,
   );
-  path(
-    "M-6.5 -.6 L-5 -14 1 -17 -1 -8 3 -5 -2 -5 1 -2 -4 -3 -3 -.4Z",
-    "#9294a3",
-    null,
-  );
-  mark("M-6 -1.6 Q1 -.8 8 -1.5 M1 -4 l4 1", "#747988", 0.55);
-  path("M2 -13 H7 V-9 L4.5 -8 2 -9Z", "#b3b4be", "#4e505d", 0.6);
-  mark("M2 -12 H7 M6 -17 L7 -15", "#ecebea", 0.8);
+  path("M-6.5 -.5 L-5.5 -13 -2 -15 -3 -5 0 -.5Z", "#15233920", null);
   path("M-2 -23 H4 V-18 Q.5 -15 -3 -19Z", shade);
   mark("M-3 -18.5 Q1 -14 5 -18", "#6e6d7b", 1);
   // Face, ears, asymmetric smile and swept spikes.
   c.translate(1, -20);
-  c.scale(0.86, 0.9);
+  c.scale(0.72, 0.78);
   c.rotate(0.016 * swing);
   path(
     "M-11 -16 Q-10 -27 1 -26 Q12 -26 12 -15 Q12 -7 8 -4 L4 -.8 Q2.5 .4 .5 -.4 L-6 -5 Q-11 -8 -11 -16Z",
@@ -486,6 +478,7 @@ function walker(surface, background, camera, x, distance, direction, scale) {
   }
   mark("M3.1 -10.3 l.65 1.3 -.95 .2", "#ba7555", 0.53);
   mark("M.2 -5.85 Q3.3 -4.2 6 -6.4", "#733e35", 0.7);
+  path("M-.5 -6 Q3 -5 6.8 -6.5 Q3 -1.8 -.5 -6", "#fff", "#954e35", 0.48);
   c.restore();
   arm(true);
   c.restore();
